@@ -1,34 +1,22 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { Toaster as Sonner, toast as sonnerToast } from "sonner"
+import * as React from "react";
+import { Toaster as Sonner, toast as sonnerToast } from "sonner";
 
-type ToasterProps = React.ComponentProps<typeof Sonner>
+export type ToastActionElement = React.ReactElement;
+export type ToastProps = {
+  id?: string;
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  action?: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+};
 
-const Toaster = ({ ...props }: ToasterProps) => {
-  return (
-    <Sonner
-      className="toaster group"
-      toastOptions={{
-        classNames: {
-          toast:
-            "group toast group-[.toaster]:bg-white group-[.toaster]:text-slate-950 group-[.toaster]:border-slate-200 group-[.toaster]:shadow-lg",
-          description: "group-[.toast]:text-slate-500",
-          actionButton:
-            "group-[.toast]:bg-slate-900 group-[.toast]:text-slate-50",
-          cancelButton:
-            "group-[.toast]:bg-slate-100 group-[.toast]:text-slate-500",
-        },
-      }}
-      {...props}
-    />
-  )
-}
+type ToasterProps = React.ComponentProps<typeof Sonner>;
 
-const toast = {
-  success: (message: string) => sonnerToast.success(message),
-  error: (message: string) => sonnerToast.error(message),
-  info: (message: string) => sonnerToast.info(message),
-}
+const Toaster = (props: ToasterProps) => (
+  <Sonner position="top-right" richColors closeButton {...props} />
+);
 
-export { Toaster, toast }
+export { Toaster, sonnerToast as toast };
